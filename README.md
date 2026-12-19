@@ -12,7 +12,7 @@ devices specifically, distinct from its GPU discovery path).
 
 ## Status
 
-**Real device-discovery skeleton, not a full Provider.** `NpuProvider::new()`
+**Real driver-discovery skeleton, not a full Provider.** `NpuProvider::new()`
 dynamically loads the real Level Zero loader shared library (`ze_loader.dll`
 on Windows, `libze_loader.so.1` on Linux -- no build-time dependency on
 either, the same `libloading`-based dynamic-loading posture
@@ -36,6 +36,20 @@ environment and confirmed again by this repository's CI (`ubuntu-latest`,
 also genuinely without a Level Zero NPU driver), the same
 two-environments-agree verification `providers/rocm`'s own README already
 establishes for the equivalent ROCm case.
+
+### Supported profile
+
+| Vendor path | Discovery | Device enumeration | Operators / dtype / shape | Compute |
+|---|---|---|---|---|
+| Intel oneAPI Level Zero (`ZE_INIT_FLAG_VPU_ONLY`) | Driver count only | None | None qualified | Unsupported; zero Kernel advertisements |
+| Intel OpenVINO | Not implemented | None | None qualified | Unsupported |
+| Qualcomm QNN / other NPU | Not implemented | None | None qualified | Unsupported |
+
+No NPU was detected on this Windows host; the Level Zero loader and real
+device path were not exercised here. This is a hardware skip, not a passing
+delegated-compute qualification. The initial supported compute profile is
+therefore empty. Driver discovery alone does not establish a Device or LLM
+execution readiness.
 
 **What is explicitly not implemented, and why**: no compute Kernels
 (`ProviderExecutionApi`), no per-device enumeration beyond a raw driver
