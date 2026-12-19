@@ -247,7 +247,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "magnetar-provider-npu"
+name = "magnetar-provider-openvino"
 version = "1.0.0"
 dependencies = [
  "libloading",

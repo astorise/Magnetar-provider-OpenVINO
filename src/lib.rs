@@ -1,11 +1,11 @@
-//! Intel NPU ("VPU"-class) execution Provider for the Magnetar local AI
-//! Runtime, via the real oneAPI Level Zero API.
+//! Intel OpenVINO 2.x execution Provider for the Magnetar local AI Runtime,
+//! via the official OpenVINO C API (`openvino_c`).
 //!
-//! **Status: real device-discovery skeleton, no compute Kernels yet.**
-//! See [`provider::NpuProvider`]'s own module doc comment and this
+//! **Status: device-discovery skeleton, no compute Kernels yet.**
+//! See [`provider::OpenVinoProvider`]'s own module doc comment and this
 //! crate's README for what that means and why.
 
+mod ov_sys;
 mod provider;
-mod ze_sys;
 
-pub use provider::{NpuProvider, npu_provider_metadata};
+pub use provider::{OpenVinoProvider, openvino_provider_metadata};
