@@ -151,20 +151,21 @@ impl Provider for NpuProvider {
 mod tests {
     use super::*;
 
-    /// The one thing genuinely verified on every machine this crate has
-    /// actually run on (this development environment, and CI's own
-    /// Level-Zero-less runners): a machine with no real NPU driver
-    /// installed gets a Provider that constructs successfully and
-    /// honestly reports itself unavailable, never a panic or a false
-    /// "available".
     #[test]
-    fn reports_unavailable_without_a_real_npu_driver() {
-        let provider = NpuProvider::new();
-        assert!(
-            !provider.is_available(),
-            "this test environment has no real Level Zero NPU driver installed"
-        );
-        assert_eq!(provider.health(), ProviderHealth::Unavailable);
+    fn discovery_never_grants_compute() {
+        for (driver_count, health) in [
+            (None, ProviderHealth::Unavailable),
+            (Some(1), ProviderHealth::Available),
+        ] {
+            let provider = NpuProvider {
+                metadata: npu_provider_metadata(),
+                driver_count,
+            };
+            assert_eq!(provider.health(), health);
+            assert!(provider.devices().is_empty());
+            assert!(provider.kernel_advertisements().is_empty());
+            assert!(provider.execution_api().is_none());
+        }
     }
 
     #[test]
@@ -177,8 +178,9 @@ mod tests {
     }
 
     #[test]
-    fn devices_are_empty_without_a_real_npu_driver() {
+    fn real_discovery_never_promotes_a_driver_to_compute() {
         let provider = NpuProvider::new();
+        assert!(provider.execution_api().is_none());
         assert!(provider.devices().is_empty());
     }
 }

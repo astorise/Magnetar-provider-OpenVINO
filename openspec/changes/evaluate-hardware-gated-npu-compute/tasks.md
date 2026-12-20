@@ -10,7 +10,7 @@
 
 - [ ] 2.1 Implement G04: Intel OpenVINO/Level Zero, Qualcomm QNN and other NPU paths SHALL declare vendor/operator/dtype/shape profiles and remain hardware-gated behind Providers.
 - [ ] 2.2 Add the positive conformance case: when a supported real NPU runs a declared model/operator profile, verify delegated compute and any explicit CPU partitions, copies and quality limits are reported.
-- [ ] 2.3 Add the failure/isolation case: when only discovery works or required operators/hardware are missing, verify compute remains Unsupported and no discovery-only result is promoted as LLM execution.
+- [x] 2.3 Add the failure/isolation case: when only discovery works or required operators/hardware are missing, verify compute remains Unsupported and no discovery-only result is promoted as LLM execution.
 
 ## 3. Qualification, rollout and documentation
 

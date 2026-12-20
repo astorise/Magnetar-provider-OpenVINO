@@ -45,11 +45,10 @@ establishes for the equivalent ROCm case.
 | Intel OpenVINO | Not implemented | None | None qualified | Unsupported |
 | Qualcomm QNN / other NPU | Not implemented | None | None qualified | Unsupported |
 
-No NPU was detected on this Windows host; the Level Zero loader and real
-device path were not exercised here. This is a hardware skip, not a passing
-delegated-compute qualification. The initial supported compute profile is
-therefore empty. Driver discovery alone does not establish a Device or LLM
-execution readiness.
+Driver discovery alone does not establish a Device or LLM execution
+readiness. Portable tests inject both zero usable drivers and a positive
+driver count. Neither case exposes a Device, Kernel or execution API.
+Real NPU compute qualification remains pending.
 
 **What is explicitly not implemented, and why**: no compute Kernels
 (`ProviderExecutionApi`), no per-device enumeration beyond a raw driver
