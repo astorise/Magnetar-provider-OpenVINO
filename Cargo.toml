@@ -1,12 +1,12 @@
 [workspace]
 
 [package]
-name = "magnetar-provider-npu"
+name = "magnetar-provider-openvino"
 version = "1.0.0"
 edition = "2024"
 license = "MIT"
-description = "NPU Provider for the Magnetar inference runtime."
-repository = "https://github.com/astorise/Magnetar-provider-NPU"
+description = "OpenVINO Provider for the Magnetar inference runtime."
+repository = "https://github.com/astorise/Magnetar-provider-OpenVINO"
 readme = "README.md"
 keywords = ["ai", "inference", "magnetar"]
 categories = ["science", "hardware-support"]
@@ -17,13 +17,10 @@ rust-version = "1.98"
 # `version` is what `cargo publish` records for crates.io consumers.
 magnetar-core = { version = "1.0.0", path = "../../magnetar-core" }
 magnetar-provider-api = { version = "1.0.0", path = "../../magnetar-provider-api" }
-# Dynamically loads the real oneAPI Level Zero loader shared library at
-# runtime (`ze_loader.dll`/`libze_loader.so.1`) instead of linking against
-# it at build time -- the same dynamic-loading posture `providers/rocm`'s
-# own `libloading` use already establishes for HIP, so this crate keeps
-# building and testing on a machine or CI runner with no Level Zero driver
-# installed at all (every machine/runner this repository currently has).
-# Level Zero is the real, vendor-neutral low-level API Intel's NPU (branded
-# "VPU" inside the API itself: `ZE_INIT_FLAG_VPU_ONLY`) is accessed
-# through -- not a proprietary or guessed interface.
+# Dynamically loads the OpenVINO 2.x C API runtime shared library at runtime
+# (`openvino_c.dll` / `libopenvino_c.so` / `libopenvino_c.dylib`) instead of
+# linking against it at build time -- matching the dynamic-loading posture
+# established by other hardware Providers in this workspace, so this crate
+# keeps building and testing on a machine or CI runner with no OpenVINO
+# runtime installed.
 libloading = "0.9"

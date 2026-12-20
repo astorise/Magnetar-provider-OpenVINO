@@ -1,15 +1,14 @@
-# cargo-deny policy for the NPU Provider submodule.
+# cargo-deny policy for the OpenVINO Provider submodule.
 #
 # The root Magnetar repository's own `deny.toml`/`quality.yml` `cargo-deny`
 # job deliberately never sees this crate: it checks out without submodules
 # and runs `cargo deny --all-features check` against only
 # `magnetar-cli`/`magnetar-runtime` (`externalize-runtime-extension-modules`'s
 # "zero compile-time dependency on any externalized module"). `libloading`
-# -- this Provider's one new dependency -- therefore never enters any
-# `cargo deny` graph until this file exists, mirroring
-# `providers/rocm/deny.toml`'s own precedent. Run locally with:
-#   cargo deny --manifest-path providers/npu/Cargo.toml check
-# CI: `.github/workflows/quality.yml`'s `provider-integration` job.
+# -- this Provider's one external dependency -- therefore never enters any
+# `cargo deny` graph until this file exists. Run locally with:
+#   cargo deny --manifest-path providers/openvino/Cargo.toml check
+# CI: `.github/workflows/ci.yml` via Magnetar's reusable `submodule-ci.yml`.
 
 [advisories]
 yanked = "deny"
@@ -28,20 +27,15 @@ allow = [
     "Apache-2.0 WITH LLVM-exception",
     "BSD-2-Clause",
     "BSD-3-Clause",
+    "BSL-1.0",
     "ISC",
     "Unicode-3.0",
     "Zlib",
 ]
 confidence-threshold = 0.9
-# This crate itself is a submodule of Magnetar, never published to
-# crates.io independently (`publish = false`) -- cargo-deny would
-# otherwise flag it as "unlicensed" for lacking its own SPDX `license`
-# field, which is not the question this file exists to answer (that
-# question is about `libloading` and the rest of the real dependency
-# graph, checked in full below regardless of this setting).
-private = { ignore = true }
 
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+required-git-spec = "rev"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]

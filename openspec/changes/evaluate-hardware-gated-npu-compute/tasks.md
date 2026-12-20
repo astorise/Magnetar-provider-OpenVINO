@@ -1,8 +1,8 @@
 ## 1. Scope and compatibility
 
-- [x] 1.1 Reconcile G04 with the existing contracts linked in proposal.md and record the exact initial supported profile. The profile table in README records Level Zero driver-count discovery only and an empty supported compute profile; OpenVINO, QNN and other NPU compute remain unsupported.
+- [x] 1.1 Reconcile G04 with the existing contracts linked in proposal.md and record the exact initial supported profile. See the OpenVINO C API discovery profile in README.
 - [ ] 1.2 Confirm upstream exit-gate dependencies, hardware access, checkpoint authorization, numeric/quality thresholds and memory/SLO budgets.
-- [x] 1.3 Prefer current WIT; if new portable operators/state/results are needed, design a versioned additive extension, migration and unsupported behavior before implementation. No WIT or portable operator/state/result change is needed for the discovery-only profile; compute remains explicitly unsupported.
+- [x] 1.3 Prefer current WIT; if new portable operators/state/results are needed, design a versioned additive extension, migration and unsupported behavior before implementation. This discovery-only profile retains the existing WIT.
 
 - [ ] 1.4 Concrete contract migration: reconcile `npu-provider` / "NPU Provider Has No Compute Kernels" with "NPU Provider Advertises Only Qualified Compute Profiles" and test both old baseline and new qualified profile.
 
