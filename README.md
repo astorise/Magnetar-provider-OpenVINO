@@ -29,6 +29,18 @@ metadata (`name = "openvino"`, `vendor = "Intel (OpenVINO)"`), reports empty
 `devices()`, and reports `ProviderHealth::Unavailable` on a host without an
 OpenVINO C API runtime installed.
 
+### Supported profile
+
+| Backend | Discovery | Runtime Devices | Operators / dtype / shape | Compute |
+|---|---|---|---|---|
+| Intel OpenVINO C API | Available device count | None | None qualified | Unsupported |
+| Direct Level Zero, Qualcomm QNN and other NPU paths | None | None | None qualified | Unsupported |
+
+A positive count may include a CPU or GPU. It does not establish NPU access
+or delegated inference. Portable tests simulate both discovery outcomes and
+check that neither exposes a Runtime Device, kernel or execution API.
+Qualification on a real NPU remains pending.
+
 **What is explicitly not implemented, and why**: no compute Kernels
 (`ProviderExecutionApi`), no `DeviceDescriptor` entries beyond checking
 whether `ov_core_get_available_devices` returns a non-zero count, and no

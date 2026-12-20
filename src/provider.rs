@@ -155,17 +155,21 @@ impl Provider for OpenVinoProvider {
 mod tests {
     use super::*;
 
-    /// Verifies the graceful-unavailability path on hosts without an OpenVINO
-    /// runtime installed: construction succeeds and honestly reports
-    /// unavailable rather than panicking or claiming false availability.
     #[test]
-    fn reports_unavailable_without_an_openvino_runtime() {
-        let provider = OpenVinoProvider::new();
-        assert!(
-            !provider.is_available(),
-            "this test environment has no OpenVINO C API runtime installed"
-        );
-        assert_eq!(provider.health(), ProviderHealth::Unavailable);
+    fn discovery_never_grants_compute() {
+        for (device_count, health) in [
+            (None, ProviderHealth::Unavailable),
+            (Some(1), ProviderHealth::Available),
+        ] {
+            let provider = OpenVinoProvider {
+                metadata: openvino_provider_metadata(),
+                device_count,
+            };
+            assert_eq!(provider.health(), health);
+            assert!(provider.devices().is_empty());
+            assert!(provider.kernel_advertisements().is_empty());
+            assert!(provider.execution_api().is_none());
+        }
     }
 
     #[test]
@@ -178,8 +182,9 @@ mod tests {
     }
 
     #[test]
-    fn devices_are_empty_without_an_openvino_runtime() {
+    fn real_discovery_never_promotes_a_device_count_to_compute() {
         let provider = OpenVinoProvider::new();
+        assert!(provider.execution_api().is_none());
         assert!(provider.devices().is_empty());
     }
 }

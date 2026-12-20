@@ -1,8 +1,8 @@
 ## 1. Scope and compatibility
 
-- [ ] 1.1 Reconcile G04 with the existing contracts linked in proposal.md and record the exact initial supported profile.
+- [x] 1.1 Reconcile G04 with the existing contracts linked in proposal.md and record the exact initial supported profile. See the OpenVINO C API discovery profile in README.
 - [ ] 1.2 Confirm upstream exit-gate dependencies, hardware access, checkpoint authorization, numeric/quality thresholds and memory/SLO budgets.
-- [ ] 1.3 Prefer current WIT; if new portable operators/state/results are needed, design a versioned additive extension, migration and unsupported behavior before implementation.
+- [x] 1.3 Prefer current WIT; if new portable operators/state/results are needed, design a versioned additive extension, migration and unsupported behavior before implementation. This discovery-only profile retains the existing WIT.
 
 - [ ] 1.4 Concrete contract migration: reconcile `npu-provider` / "NPU Provider Has No Compute Kernels" with "NPU Provider Advertises Only Qualified Compute Profiles" and test both old baseline and new qualified profile.
 
@@ -10,7 +10,7 @@
 
 - [ ] 2.1 Implement G04: Intel OpenVINO/Level Zero, Qualcomm QNN and other NPU paths SHALL declare vendor/operator/dtype/shape profiles and remain hardware-gated behind Providers.
 - [ ] 2.2 Add the positive conformance case: when a supported real NPU runs a declared model/operator profile, verify delegated compute and any explicit CPU partitions, copies and quality limits are reported.
-- [ ] 2.3 Add the failure/isolation case: when only discovery works or required operators/hardware are missing, verify compute remains Unsupported and no discovery-only result is promoted as LLM execution.
+- [x] 2.3 Add the failure/isolation case: when only discovery works or required operators/hardware are missing, verify compute remains Unsupported and no discovery-only result is promoted as LLM execution.
 
 ## 3. Qualification, rollout and documentation
 
